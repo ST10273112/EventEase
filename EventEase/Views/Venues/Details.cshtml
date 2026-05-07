@@ -1,0 +1,41 @@
+﻿@model EventEase.Models.Venue
+
+<div class="card">
+
+    <div class="card-body">
+
+        <h2>@Model.Name</h2>
+
+        <hr />
+
+        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+        {
+            <img src="@Model.ImageUrl"
+                 width="300"
+                 class="img-thumbnail mb-3" />
+        }
+
+        <p>
+            <strong>Location:</strong>
+            @Model.Location
+        </p>
+
+        <p>
+            <strong>Capacity:</strong>
+            @Model.Capacity
+        </p>
+
+        <a asp-action="Edit"
+               asp-route-id="@Model.VenueID"
+               class="btn btn-warning">
+            Edit
+        </a>
+
+        <a asp-action="Index"
+               class="btn btn-secondary">
+            Back
+        </a>
+
+    </div>
+
+</div>

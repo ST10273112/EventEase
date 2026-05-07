@@ -1,0 +1,57 @@
+﻿@model EventEase.Models.Venue
+
+<h2>Delete Venue</h2>
+
+@if (ViewBag.ErrorMessage != null)
+{
+    <div class="alert alert-danger">
+        @ViewBag.ErrorMessage
+    </div>
+}
+
+<div class="card">
+
+    <div class="card-body">
+
+        <h3>@Model.Name</h3>
+
+        <p>
+            Location:
+            <strong>@Model.Location</strong>
+        </p>
+
+        <p>
+            Capacity:
+            <strong>@Model.Capacity</strong>
+        </p>
+
+        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+        {
+            <img src="@Model.ImageUrl"
+                 width="250"
+                 class="img-thumbnail mb-3" />
+        }
+
+        @if (ViewBag.ErrorMessage == null)
+        {
+            <form asp-action="Delete">
+
+                <input type="hidden"
+                       asp-for="VenueID" />
+
+                <button type="submit"
+                        class="btn btn-danger">
+                    Delete
+                </button>
+
+                <a asp-action="Index"
+                       class="btn btn-secondary">
+                    Cancel
+                </a>
+
+            </form>
+        }
+
+    </div>
+
+</div>

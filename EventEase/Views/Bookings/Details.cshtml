@@ -1,0 +1,41 @@
+﻿@model EventEase.Models.Booking
+
+<h2>Booking Details</h2>
+
+<div class="card">
+    <div class="card-body">
+
+        <h4>@Model.Event?.Name</h4>
+
+        <hr />
+
+        <dl class="row">
+
+            <dt class="col-sm-3">Venue</dt>
+            <dd class="col-sm-9">@Model.Venue?.Name</dd>
+
+            <dt class="col-sm-3">Start Date</dt>
+            <dd class="col-sm-9">
+                @Model.StartDate.ToString("dd MMM yyyy HH:mm")
+            </dd>
+
+            <dt class="col-sm-3">End Date</dt>
+            <dd class="col-sm-9">
+                @Model.EndDate.ToString("dd MMM yyyy HH:mm")
+            </dd>
+
+        </dl>
+
+        <a asp-action="Edit"
+               asp-route-id="@Model.BookingID"
+               class="btn btn-warning">
+            Edit
+        </a>
+
+        <a asp-action="Index"
+               class="btn btn-secondary">
+            Back
+        </a>
+
+    </div>
+</div>

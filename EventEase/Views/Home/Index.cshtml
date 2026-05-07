@@ -1,0 +1,125 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="hero text-center">
+
+    <h1 class="display-4 fw-bold">
+        Welcome to ExzyBookings
+    </h1>
+
+    <p class="lead mt-3">
+        Professional Event & Venue Booking Management System
+    </p>
+
+    <div class="mt-4">
+
+        <a asp-controller="Venues"
+               asp-action="Index"
+               class="btn btn-light btn-lg me-2">
+            Browse Venues
+        </a>
+
+        <a asp-controller="Events"
+               asp-action="Index"
+               class="btn btn-outline-light btn-lg me-2">
+            View Events
+        </a>
+
+        <a asp-controller="Bookings"
+               asp-action="Index"
+               class="btn btn-outline-light btn-lg">
+            Manage Bookings
+        </a>
+
+    </div>
+
+</div>
+
+<div class="row mt-5">
+
+    <div class="col-md-4 mb-4">
+
+        <div class="stat-card">
+
+            <h2>@ViewBag.TotalVenues</h2>
+
+            <h5>Total Venues</h5>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4 mb-4">
+
+        <div class="stat-card">
+
+            <h2>@ViewBag.TotalEvents</h2>
+
+            <h5>Total Events</h5>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4 mb-4">
+
+        <div class="stat-card">
+
+            <h2>@ViewBag.TotalBookings</h2>
+
+            <h5>Total Bookings</h5>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="card mt-4">
+
+    <div class="card-body p-5">
+
+        <h3>System Features</h3>
+
+        <hr />
+
+        <div class="row">
+
+            <div class="col-md-6">
+
+                <ul>
+
+                    <li>Venue Management</li>
+
+                    <li>Event Management</li>
+
+                    <li>Booking Management</li>
+
+                    <li>Cloud Image Uploads</li>
+
+                </ul>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <ul>
+
+                    <li>Double Booking Prevention</li>
+
+                    <li>Delete Protection</li>
+
+                    <li>Azure Blob Storage</li>
+
+                    <li>Responsive Bootstrap UI</li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

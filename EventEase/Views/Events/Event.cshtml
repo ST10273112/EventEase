@@ -1,0 +1,36 @@
+﻿@model EventEase.Models.Event
+ 
+<h2>Create New Event</h2>
+ 
+<form asp-action="Create" enctype="multipart/form-data"
+      method="post">
+    <div class="row">
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-control" required />
+            </div>
+            <div class="mb-3">
+                <label asp-for="StartDate" class="form-label"></label>
+                <input asp-for="StartDate" class="form-control" type="datetime
+                local" required />
+            </div>
+            <div class="mb-3">
+                <label asp-for="EndDate" class="form-label"></label>
+                <input asp-for="EndDate" class="form-control" type="datetime
+                local" required />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Event Image</label>
+                <input type="file" asp-for="ImageFile" class="form-control"
+                       accept="image/*" />
+                <small class="text-muted">
+                    Upload image (will be stored in Azurite
+                    blob storage)
+                </small>
+            </div>
+        </div>
+    </div>
+    <button type="submit" class="btn btn-primary">Create Event</button>
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</form>
